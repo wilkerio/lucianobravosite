@@ -1,6 +1,8 @@
 import { Calculator } from '../components/Calculator';
+import { Dobra } from '../components/Dobra';
 import { Bridge } from '../components/Funnel';
 import { Heading } from '../components/Heading';
+import { FONTES } from '../data/fontes';
 import dados from '../data/mercado.json';
 
 const ABR = 'https://agenciabrasil.ebc.com.br/economia/noticia';
@@ -13,11 +15,11 @@ const NOTICIAS = [
 
 const num = (v: number) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-const TAXAS = [
-  { nome: 'Crédito livre para empresas', onde: `Brasil · média, ${dados.empresas.ref}`, valor: dados.empresas.valor, br: true },
-  { nome: 'Selic (taxa básica)', onde: `Brasil · ${dados.consultadoEm}`, valor: dados.selic.valor, br: true },
-  { nome: 'Fed funds (teto da meta)', onde: 'Estados Unidos · taxa básica', valor: dados.fed.valor },
-  { nome: 'Depósito no BCE', onde: 'Zona do euro · taxa básica', valor: dados.bce.valor },
+/** Só taxas básicas entre si: o que a empresa paga no banco aparece separado. */
+const BASICAS = [
+  { nome: 'Selic', onde: 'Brasil', fonte: 'Banco Central do Brasil', url: FONTES.selic, valor: dados.selic.valor, br: true },
+  { nome: 'Fed funds', onde: 'Estados Unidos', fonte: 'Federal Reserve (FRED)', url: FONTES.fed, valor: dados.fed.valor },
+  { nome: 'Depósito no BCE', onde: 'Zona do euro', fonte: 'Banco Central Europeu', url: FONTES.bce, valor: dados.bce.valor },
 ];
 
 /** Cenário em duas leituras: quanto custa o dinheiro e quanto custa para a empresa. */
@@ -30,23 +32,32 @@ export function Market({ n }: { n?: string }) {
         </Heading>
 
         <div className="mercado__paineis">
+          <Dobra rotulo="Comparar as taxas">
           <div className="painel reveal">
-            <h3>Quanto custa o dinheiro</h3>
+            <p className="paga">
+              <span>O que a empresa paga no Brasil</span>
+              <strong>{`${num(dados.empresas.valor)}%`}</strong>
+              <small>{`ao ano · média do crédito livre para empresas, ${dados.empresas.ref}`}</small>
+              <a href={FONTES.empresas} target="_blank" rel="noopener noreferrer">Fonte: Banco Central do Brasil, série 20718 ↗</a>
+            </p>
+            <h3>Taxas básicas, lado a lado</h3>
             <p className="painel__sub">% ao ano</p>
             <ul className="barras">
-              {TAXAS.map((t) => (
+              {BASICAS.map((t) => (
                 <li key={t.nome} className={t.br ? 'is-br' : undefined}>
-                  <div><strong>{t.nome}</strong><small>{t.onde}</small></div>
-                  <span className="barras__trilho"><i style={{ width: `${(t.valor / TAXAS[0].valor) * 100}%` }} /></span>
+                  <div><strong>{t.nome}</strong><small>{t.onde} · <a href={t.url} target="_blank" rel="noopener noreferrer">{`${t.fonte} ↗`}</a></small></div>
+                  <span className="barras__trilho"><i style={{ width: `${(t.valor / BASICAS[0].valor) * 100}%` }} /></span>
                   <b>{`${num(t.valor)}%`}</b>
                 </li>
               ))}
             </ul>
             <p className="note">Taxas básicas não são a taxa de uma operação. Captação no exterior soma spread, variação cambial, impostos e custos.</p>
           </div>
+          </Dobra>
           <Calculator />
         </div>
 
+        <Dobra rotulo="Ver notícias e fontes">
         <ul className="manchetes">
           {NOTICIAS.map((m) => (
             <li key={m.url} className="reveal">
@@ -60,6 +71,7 @@ export function Market({ n }: { n?: string }) {
         </ul>
 
         <p className="note">{`Fontes: Banco Central do Brasil, Federal Reserve (FRED), Banco Central Europeu e Agência Brasil. Consulta em ${dados.consultadoEm}.`}</p>
+        </Dobra>
         <Bridge pergunta="Existe saída para esse cenário?" para="caminho" />
       </div>
     </section>

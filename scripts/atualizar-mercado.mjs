@@ -17,6 +17,7 @@ const mes = (data) => {
 const hoje = new Date();
 const selic = await sgs(432, `?formato=json&dataInicial=01/01/${hoje.getFullYear() - 1}&dataFinal=${br(hoje)}`);
 const [pj] = await ultimo(20718);
+const [euro] = await ultimo(21619); // euro, venda
 
 const inicioFed = new Date(hoje - 20 * 864e5).toISOString().slice(0, 10);
 const fed = (await baixar(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=${inicioFed}`)).trim().split('\n').at(-1).split(',');
@@ -28,6 +29,7 @@ const dados = {
   empresas: { valor: Number(pj.valor), ref: mes(pj.data) },
   fed: { valor: Number(fed[1]) },
   bce: { valor: Number(bce[1][bce[0].indexOf('OBS_VALUE')]) },
+  euro: { valor: Number(euro.valor), ref: euro.data },
 };
 await writeFile(new URL('../src/data/mercado.json', import.meta.url), `${JSON.stringify(dados)}\n`);
 console.log('Indicadores atualizados:', dados);

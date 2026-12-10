@@ -1,10 +1,12 @@
 import { ContactForm } from '../components/ContactForm';
+import { Dobra } from '../components/Dobra';
 import { Bridge, Steps } from '../components/Funnel';
 import { Heading } from '../components/Heading';
 import { Pains } from '../components/Pains';
 import { PressPhones } from '../components/PressPhones';
 import { Publications } from '../components/Publications';
 import { Route } from '../components/Route';
+import { Simulacao } from '../components/Simulacao';
 import { Videos } from '../components/Videos';
 import { WhatsAppLink } from '../components/WhatsApp';
 import { DUVIDAS, VEICULOS } from '../data/content';
@@ -81,11 +83,12 @@ export function Home() {
           <Heading n="03" eyebrow="O caminho" lead="Compare o crédito nacional com o internacional e veja o caminho até ele.">
             A saída é a <em>Rota do Capital.</em>
           </Heading>
+          <Simulacao />
           <Route />
-          <div className="actions reveal">
+          <div className="caminho__fim">
+            <Bridge pergunta="E quem conduz essa travessia?" para="quem" />
             <a className="btn" href="#contato">Fazer meu diagnóstico</a>
           </div>
-          <Bridge pergunta="E quem conduz essa travessia?" para="quem" />
         </div>
       </section>
 
@@ -99,12 +102,14 @@ export function Home() {
             <p className="eyebrow"><span>04</span>Quem conduz</p>
             <h2>Quem está do <em>seu lado da mesa.</em></h2>
             <p className="lead">Empresário há mais de 30 anos, hoje dedicado a levar capital internacional a empresas brasileiras.</p>
+            <Dobra rotulo="Ver o perfil">
             <dl className="quem__ficha">
               <div><dt>Lidera</dt><dd>Inteligência Comercial e Ecossistema ACI</dd></div>
               <div><dt>Setores</dt><dd>Indústria, agronegócio, logística e marinha mercante</dd></div>
               <div><dt>Reconhecimento</dt><dd>The World’s Top CEOs 2026, <a href={FORBES.lista} target="_blank" rel="noopener noreferrer">ForbesLife Canada</a> · <a href={FORBES.artigo} target="_blank" rel="noopener noreferrer">artigo ↗</a></dd></div>
               <div><dt>Voz no tema</dt><dd>Palestrante, mentor e autor sobre crédito internacional</dd></div>
             </dl>
+            </Dobra>
             <div className="actions">
               <a className="btn" href="#contato">Fazer meu diagnóstico</a>
             </div>
@@ -123,7 +128,7 @@ export function Home() {
             O que a imprensa <em>publica.</em>
           </Heading>
           <PressPhones />
-          <h3 className="provas__videos">Em vídeo</h3>
+          <h3 className="tv__cabeca">Em vídeo</h3>
           <Videos />
           <details className="mais">
             <summary>Publicações no Valor e O Globo</summary>
@@ -135,16 +140,14 @@ export function Home() {
 
       <section className="section dark" id="duvidas">
         <div className="wrap split">
-          <div>
-            <Heading n="07" eyebrow="Dúvidas">Antes de <em>avançar.</em></Heading>
-            <figure className="pergunte reveal">
-              <img src={asset('foto/palco.webp')} alt="Luciano Bravo falando em um evento" width={900} height={1125} loading="lazy" />
-              <figcaption>
-                <strong>Sua dúvida não está aqui?</strong>
-                <WhatsAppLink className="btn" msg="Olá! Vim pelo site do Luciano Bravo e tenho uma dúvida: ">Perguntar no WhatsApp</WhatsAppLink>
-              </figcaption>
-            </figure>
-          </div>
+          <Heading n="07" eyebrow="Dúvidas">Antes de <em>avançar.</em></Heading>
+          <figure className="pergunte reveal">
+            <img src={asset('foto/palco.webp')} alt="Luciano Bravo falando em um evento" width={900} height={1125} loading="lazy" />
+            <figcaption>
+              <strong>Sua dúvida não está aqui?</strong>
+              <WhatsAppLink className="btn" msg="Olá! Vim pelo site do Luciano Bravo e tenho uma dúvida: ">Perguntar no WhatsApp</WhatsAppLink>
+            </figcaption>
+          </figure>
           <div className="duvidas">
             {DUVIDAS.map((d) => (
               <details key={d.p} className="reveal">

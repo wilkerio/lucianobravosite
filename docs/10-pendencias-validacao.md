@@ -72,3 +72,26 @@ antes de usar o selo em material comercial. O site não usa o logotipo da Forbes
 ## Copy de conversão e calculadora (09/12/2026)
 - **Jurídico:** validar a calculadora de juros (valor × taxa, ilustrativa) e o título "O limite do banco, nem sempre".
 - **Equipe:** o diagnóstico é gratuito? Se for, vale dizer no botão. Hoje o site não afirma isso.
+
+## Seção "Nossa Estrutura" (desenho igual ao do slide do Ecossistema ACI)
+
+Textos seguem o slide, exceto o que ficou de fora:
+
+- "única e maior plataforma" (ACI Core): superlativo sem comprovação.
+- "chancelada pelo MEC" (Lumnis): não verificado. Publicar só com o ato do MEC em mãos.
+- "filiada à universidade SSBM": publicado como "em parceria com"; confirmar o vínculo correto.
+- Valores por operação e prazos de PFAI e PHL: fora por decisão do projeto.
+
+Validar também os logos coloridos (recortados do slide; pedir os arquivos originais).
+
+## Simulação Brasil x PFAI (seção "O caminho")
+
+Reproduz o quadro "Comparativo de cenários" do relatório, sem dados de cliente. Publica valores,
+prazo de 10 anos e taxa de 7% a.a. associada ao PFAI. Antes de ir ao ar:
+
+- Luciano: confirmar que o contrato do PFAI é a juros simples e que 7% a.a. serve de referência.
+- Jurídico: aprovar a publicação de taxa, prazo e comparação.
+- O Brasil é calculado a juros compostos sem pagamento algum em 10 anos; operações com
+  amortização custam menos. Está escrito no aviso da tela.
+- No slide original, o custo médio mensal internacional (R$ 9,87 mi) não bate com o custo total
+  dividido por 120 meses (cerca de R$ 9 mi). O site calcula total / 120. Corrigir o relatório.

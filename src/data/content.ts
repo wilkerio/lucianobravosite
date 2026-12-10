@@ -9,26 +9,26 @@ export const NUMEROS = [
 
 /** Comparativo. {empresas}, {fed} e {bce} vêm de mercado.json. Não prometer taxa nem prazo. */
 export const COMPARATIVO: { criterio: string; nacional: string; internacional: string }[] = [
-  { criterio: 'Custo', nacional: 'Caro: média de {empresas} ao ano no crédito livre para empresas', internacional: 'Parte de taxas básicas menores: EUA {fed} e zona do euro {bce}' },
-  { criterio: 'Volume', nacional: 'Trava no teto que cada banco aceita para a empresa', internacional: 'Fundos voltados a operações de grande porte' },
-  { criterio: 'Prazo', nacional: 'Preso às linhas e à política do banco', internacional: 'Longo prazo, desenhado em torno do projeto' },
-  { criterio: 'Análise', nacional: 'Olha para trás: balanço, histórico e relacionamento', internacional: 'Olha para o projeto: geração de caixa e ativos' },
-  { criterio: 'Garantias', nacional: 'Costuma exigir garantias reais e aval dos sócios', internacional: 'Garantia estruturada para a operação, própria ou via CTG' },
-  { criterio: 'Limite no banco', nacional: 'Consome o limite que a empresa já tem', internacional: 'Preserva as linhas locais e abre uma nova fonte' },
+  { criterio: 'Custo', nacional: 'Média de {empresas} ao ano para empresas', internacional: 'Taxas básicas menores: EUA {fed}, euro {bce}' },
+  { criterio: 'Volume', nacional: 'Preso ao teto do banco', internacional: 'Operações de grande porte' },
+  { criterio: 'Prazo', nacional: 'Segue as linhas do banco', internacional: 'Longo prazo, sob medida' },
+  { criterio: 'Análise', nacional: 'Olha o seu passado', internacional: 'Olha o seu projeto' },
+  { criterio: 'Garantias', nacional: 'Garantias reais e aval dos sócios', internacional: 'Estruturada, própria ou via CTG' },
+  { criterio: 'Limite no banco', nacional: 'Consome o que você já tem', internacional: 'Preserva e abre nova fonte' },
 ];
 
 type Parada = {
   titulo: string;
   texto: string;
-  leva?: string;
-  recebe?: string;
+  leva?: string[];
+  recebe?: string[];
   caminhos?: { quando: string; nome: string; texto: string }[];
 };
 
 export const ROTA: Parada[] = [
-  { titulo: 'Diagnóstico', texto: 'Entendemos a empresa, o projeto e quanto ele precisa.', leva: 'O projeto, os documentos e os ativos', recebe: 'A análise de elegibilidade' },
-  { titulo: 'Relatório técnico', texto: 'A análise vira um documento que os financiadores sabem ler.', leva: 'Dados financeiros e plano de investimento', recebe: 'O Relatório Técnico de Aporte de Capital Internacional' },
-  { titulo: 'Garantias', texto: 'Define-se o que sustenta a operação.', leva: 'Imóvel ou ativos próprios, se tiver', recebe: 'A estrutura de garantia, própria ou via CTG' },
+  { titulo: 'Diagnóstico', texto: 'Entendemos a empresa, o projeto e quanto ele precisa.', leva: ['O projeto', 'Os documentos', 'Os ativos'], recebe: ['A análise de elegibilidade'] },
+  { titulo: 'Relatório técnico', texto: 'A análise vira um documento que os financiadores sabem ler.', leva: ['Dados financeiros', 'Plano de investimento'], recebe: ['Relatório Técnico de Aporte de Capital Internacional'] },
+  { titulo: 'Garantias', texto: 'Define-se o que sustenta a operação.', leva: ['Imóvel ou ativos próprios, se tiver'], recebe: ['A estrutura de garantia, própria ou via CTG'] },
   {
     titulo: 'A escolha da rota', texto: 'Conforme o momento da empresa, o caminho se divide.',
     caminhos: [
@@ -36,31 +36,36 @@ export const ROTA: Parada[] = [
       { quando: 'Se precisa de tração antes', nome: 'PHL, depois PFAI', texto: 'Um empréstimo-ponte com garantia imobiliária abre o caminho.' },
     ],
   },
-  { titulo: 'Credencial internacional', texto: 'O projeto é preparado para o padrão de quem investe lá fora.', leva: 'Acesso para auditoria e verificações', recebe: 'Auditoria, parecer jurídico e avaliação de risco' },
-  { titulo: 'Fundos e aporte', texto: 'O projeto é apresentado aos fundos, que analisam e decidem.', leva: 'A decisão sobre os termos propostos', recebe: 'Aprovada a operação, o capital entra no Brasil' },
+  { titulo: 'Credencial internacional', texto: 'O projeto é preparado para o padrão de quem investe lá fora.', leva: ['Acesso para auditoria', 'Acesso para verificações'], recebe: ['Auditoria', 'Parecer jurídico', 'Avaliação de risco'] },
+  { titulo: 'Fundos e aporte', texto: 'O projeto é apresentado aos fundos, que analisam e decidem.', leva: ['A decisão sobre os termos propostos'], recebe: ['Aprovada a operação, o capital no Brasil'] },
 ];
 
 /** Por decisão da equipe, não publicar valores por operação, prazos, taxas nem dados de clientes. */
+/** Segue o slide "Nossa Estrutura" do Ecossistema ACI. Trechos entre ** saem em destaque. */
 export const ESTRUTURA = [
   {
-    nome: 'ACI Core', tipo: 'Plataforma de análise', destaque: '19', legenda: 'estados com presença', logo: 'aci-core.png',
-    texto: 'Analisa imóveis e empresas para o acesso ao crédito internacional.',
+    nome: 'ACI Core', destaque: '+19 Estados', legenda: 'com presença', sobre: 'Plataforma', logo: 'cor-aci-core.png',
+    texto: 'Presente em **+19 estados**, é a plataforma de análise de imóveis e empresas para acesso ao **crédito internacional**.',
+    lema: 'Crédito sem fronteiras',
   },
   {
-    nome: 'CTG', tipo: 'Cessão Temporária de Garantias', destaque: 'R$ 17 bi', legenda: 'analisados por mês', logo: 'ctg.png', url: 'https://landfinancebr.com',
-    texto: 'Banco de imóveis (land bank) que estrutura a garantia usada nas operações PHL.',
+    nome: 'CTG, Cessão Temporária de Garantias', destaque: '+R$ 17 Bilhões', legenda: 'analisados por mês', logo: 'cor-ctg.png', url: 'https://landfinancebr.com',
+    texto: 'Solução de acesso a imóveis para ingresso do cliente no **crédito internacional**: **Land Bank** que atua na estruturação de **garantias imobiliárias** para servir de colateral na operação **PHL**.',
   },
   {
-    nome: 'Lumnis', tipo: 'Educação', destaque: '400+', legenda: 'profissionais formados', logo: 'lumnis.png', url: 'https://lumnis.com.br',
-    texto: 'Formação em crédito internacional, em parceria com a SSBM, da Suíça.',
+    nome: 'Lumnis', destaque: '+400 Profissionais', legenda: 'formados', logo: 'cor-lumnis.png', url: 'https://lumnis.com.br',
+    texto: 'Instituição de ensino especializada em **crédito internacional**, em parceria com a universidade **SSBM**, na **Suíça**.',
+    lema: 'Pessoas que estruturam o amanhã',
   },
   {
-    nome: 'PFAI', tipo: 'Project Finance Assets Investment', destaque: '€ 2 bi', legenda: 'em underwriting',
-    texto: 'Financiamento estruturado para grandes projetos de expansão.',
+    nome: 'PFAI', titulo: 'Project Finance Assets Investment (PFAI)', destaque: '+€ 2 Bilhões', legenda: 'em underwriting',
+    texto: 'Produto de engenharia financeira para **grandes projetos de expansão**.',
+    lema: 'Capital para transformar realidades',
   },
   {
-    nome: 'PHL', tipo: 'Private Hard Lending', destaque: 'US$ 1,4 bi', legenda: 'em underwriting',
-    texto: 'Empréstimo-ponte (bridge loan) com garantia imobiliária.',
+    nome: 'PHL', titulo: 'Private Hard Lending (PHL)', destaque: '+US$ 1,4 Bilhão', legenda: 'em underwriting',
+    texto: 'Operação ponte **(Bridge Loan)** com colateral imobiliário.',
+    lema: 'Agilidade para grandes movimentos',
   },
 ];
 
@@ -96,9 +101,9 @@ export const VIDEOS = [
 
 /** Funil da home */
 export const DORES = [
-  { titulo: 'Limite de crédito', texto: 'O banco chega ao teto antes de o projeto estar financiado.' },
-  { titulo: 'Tempo de decisão', texto: 'A oportunidade tem data. O comitê de crédito nem sempre acompanha.' },
-  { titulo: 'Caixa comprometido', texto: 'Sem capital de longo prazo, resta vender ativos ou adiar a expansão.' },
+  { titulo: 'Limite de crédito', texto: 'O banco chega ao teto antes de o projeto estar financiado.', muda: 'Uma fonte de capital fora do limite do seu banco.' },
+  { titulo: 'Tempo de decisão', texto: 'A oportunidade tem data. O comitê de crédito nem sempre acompanha.', muda: 'Outro caminho, além do comitê do seu banco.' },
+  { titulo: 'Caixa comprometido', texto: 'Sem capital de longo prazo, resta vender ativos ou adiar a expansão.', muda: 'Capital de longo prazo para avaliar antes de vender um ativo.' },
 ];
 
 export const DUVIDAS = [

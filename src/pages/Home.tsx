@@ -95,7 +95,11 @@ export function Home() {
       <section className="section ivory" id="quem">
         <div className="wrap quem">
           <figure className="quem__foto reveal">
-            <img src={asset('foto/luciano-terno.webp')} alt="Luciano Bravo de terno azul" width={470} height={474} loading="lazy" />
+            {/* no celular o retrato ocupa a tela inteira: usa a foto de maior definição */}
+            <picture>
+              <source media="(max-width: 640px)" srcSet={asset('foto/luciano-vinho.webp')} width={919} height={919} />
+              <img src={asset('foto/luciano-terno.webp')} alt="Luciano Bravo" width={470} height={474} loading="lazy" />
+            </picture>
             <figcaption><strong>Luciano Bravo</strong>Founder &amp; CVO · Inteligência Comercial</figcaption>
           </figure>
           <div className="reveal">
